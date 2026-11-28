@@ -5,13 +5,13 @@ const AVISO = {
   /* ===== PÁGINA INICIAL — Provas 1ª Chamada (index.html) ===== */
   regulares: {
     ativo:    "on",
-    titulo:   "Atenção",
-    mensagem: "Não é permitido o uso de aparelhos eletrônicos (como celulares, fones de ouvido, smartwatches e similares), nem de quaisquer materiais de consulta durante a prova, incluindo o Vade Mecum.",
+    titulo:   "Período encerrado",
+    mensagem: "Confira as informações sobre a 2ª chamada!",
   },
 
   /* ===== 2ª CHAMADA (segunda-chamada.html) ===== */
   segundaChamada: {
-    ativo:    "off",
+    ativo:    "on",
     titulo:   "Atenção",
     mensagem: "Destinada exclusivamente aos estudantes que não realizaram a prova de 1ª chamada das disciplinas EAD do 2º bimestre/2º módulo de 2026/2, efetuaram a solicitação pelo Portal do Aluno e tiveram o pedido deferido pela coordenação do curso (necessário apresentação de justificativa legal).",
   },

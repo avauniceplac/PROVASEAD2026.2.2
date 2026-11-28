@@ -1706,11 +1706,15 @@ html[data-etapa-segundachamada="oculta"] nav a[href$="segunda-chamada.html"],
 html[data-etapa-recuperacao="oculta"] nav a[href$="provas-finais.html"] {
   display: none;
 }
-/* Idem para "em-breve", se algum dia for usado no menu */
+/* "Em breve": o link APARECE no menu (apagado, com o selo "Em breve"),
+   mas não é clicável — o aluno vê que a etapa existe, sem conseguir entrar. */
 html[data-etapa-regulares="em-breve"] nav a[href$="index.html"],
 html[data-etapa-segundachamada="em-breve"] nav a[href$="segunda-chamada.html"],
-html[data-etapa-recuperacao="em-breve"] nav a[href$="provas-finais.html"] {
-  display: none;
+html[data-etapa-recuperacao="em-breve"] nav a[href$="provas-finais.html"],
+nav a.nav-em-breve {
+  color: #9e9ea4;
+  pointer-events: none;
+  cursor: default;
 }
 
 /* Oculta / Em breve: esconde o conteúdo desde o 1º frame, evitando

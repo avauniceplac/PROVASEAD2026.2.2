@@ -37,6 +37,21 @@
     return p;
   }
 
+  // Ordem de prioridade das páginas de entrada de cada etapa
+  const ORDEM_ENTRADA = [
+    ["regulares",      "index.html"],
+    ["segundaChamada", "segunda-chamada.html"],
+    ["recuperacao",    "provas-finais.html"],
+  ];
+
+  // Primeira página cuja etapa NÃO está oculta (ou null se todas estiverem)
+  function primeiraPaginaDisponivel() {
+    for (let i = 0; i < ORDEM_ENTRADA.length; i++) {
+      if (estadoDe(ORDEM_ENTRADA[i][0]) !== "oculta") return ORDEM_ENTRADA[i][1];
+    }
+    return null;
+  }
+
   const textos = ETAPAS.textos || {};
 
   /* ─── 1. AJUSTA OS LINKS DO MENU (em todas as páginas) ─── */
@@ -57,8 +72,20 @@
       } else if (estado === "em-breve") {
         link.classList.add("nav-em-breve");
         if (textos.seloEmBreve) adicionarSelo(link, textos.seloEmBreve, "selo-em-breve");
+        // Visível, mas sem acesso: bloqueia clique, Enter e foco pelo teclado
+        link.setAttribute("aria-disabled", "true");
+        link.setAttribute("tabindex", "-1");
+        link.addEventListener("click", function (ev) { ev.preventDefault(); });
       }
     });
+
+    // Logo ("Página inicial") leva à primeira etapa disponível
+    const inicio = primeiraPaginaDisponivel();
+    if (inicio) {
+      document.querySelectorAll("a.logo-link").forEach(function (logo) {
+        logo.setAttribute("href", inicio);
+      });
+    }
   }
 
   function adicionarSelo(link, texto, classe) {
@@ -81,6 +108,12 @@
       document.body.classList.add("pagina-expirada");
       inserirFaixaExpirada();
     } else if (estado === "oculta") {
+      // Reserva: se o redirecionamento do <head> não rodou, redireciona aqui
+      const destino = primeiraPaginaDisponivel();
+      if (destino && destino !== arquivo) {
+        window.location.replace(destino + window.location.search + window.location.hash);
+        return;
+      }
       mostrarBloqueio(textos.ocultaTitulo || "Página indisponível",
                       textos.ocultaTexto  || "Esta etapa não está disponível no momento.");
     } else if (estado === "em-breve") {
@@ -118,6 +151,12 @@
       ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
       : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
+    // Botão "Voltar ao início" só aparece se levar a OUTRA página disponível
+    const inicio = primeiraPaginaDisponivel();
+    const botao = (inicio && inicio !== arquivoAtual())
+      ? '<a href="' + inicio + '" class="bloqueio-btn">Voltar ao início</a>'
+      : "";
+
     const bloco = document.createElement("section");
     bloco.className = "bloqueio-etapa" + (emBreve ? " em-breve" : " oculta");
     bloco.innerHTML =
@@ -125,7 +164,7 @@
         '<div class="bloqueio-icon">' + icone + "</div>" +
         "<h1>" + titulo + "</h1>" +
         "<p>" + texto + "</p>" +
-        '<a href="index.html" class="bloqueio-btn">Voltar ao início</a>' +
+        botao +
       "</div>";
 
     const footer = document.querySelector("footer");

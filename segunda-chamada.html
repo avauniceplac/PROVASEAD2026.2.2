@@ -32,6 +32,18 @@
           var st = String((ETAPAS.estado[nome] || "ativa")).trim().toLowerCase();
           raiz.setAttribute("data-etapa-" + nome.toLowerCase(), st);
         });
+        /* Página OCULTA: manda direto para a primeira etapa disponível
+           (1ª Chamada → 2ª Chamada → Recuperação), antes de pintar a tela. */
+        if (estado === "oculta") {
+          var ORDEM = [["regulares","index.html"],["segundaChamada","segunda-chamada.html"],["recuperacao","provas-finais.html"]];
+          for (var i = 0; i < ORDEM.length; i++) {
+            var stI = String(ETAPAS.estado[ORDEM[i][0]] || "ativa").trim().toLowerCase();
+            if (stI !== "oculta" && ORDEM[i][1] !== arq) {
+              location.replace(ORDEM[i][1] + location.search + location.hash);
+              return;
+            }
+          }
+        }
       } catch (e) {}
     })();
   </script>
@@ -63,7 +75,7 @@
       Semestre 2026.2 · Prova 2ª Chamada
     </div>
     <h1>Provas de <span class="hero-em">2ª Chamada (EaD)</span></h1>
-    <p class="hero-sub">Destinada exclusivamente aos estudantes que não realizaram a prova de 1ª chamada das disciplinas EAD do 2º bimestre/2º módulo de 2026/2, efetuaram a solicitação pelo Portal do Aluno e tiveram o pedido deferido pela coordenação do curso (necessário apresentação de justificativa legal).</p>
+    <p class="hero-sub"></p>
     <div class="hero-cards">
       <div class="hero-card">
         <div class="hero-card-icon">
@@ -98,8 +110,8 @@
   <div class="section-inner">
 
     <div class="section-label">Como funciona</div>
-    <h2 class="section-title">Provas de 2ª Chamada</h2>
-    <p class="section-desc">Quem pode realizar a prova, como solicitar e onde acontece.</p>
+    <h2 class="section-title">Quem pode realizar a prova, como solicitar e onde acontece.</h2>
+
 
     <!-- 1. QUEM PODE -->
     <div class="bloco-info aviso">
@@ -110,9 +122,9 @@
         <h3>Quem pode realizar a prova</h3>
         <p>A prova de 2ª chamada é destinada <strong>exclusivamente</strong> aos estudantes que:</p>
         <ul>
-          <li>Não realizaram a prova na <strong>1ª chamada</strong>; e</li>
-          <li>Realizaram a solicitação de prova de 2ª chamada pelo <strong>Portal do Aluno (com apresentação de justificativa legal)</strong>; e</li>
-          <li>Tiveram o pedido <strong>deferido</strong> pela coordenação.</li>
+          <li>não realizaram a prova na <strong>1ª chamada</strong>;</li>
+          <li>nealizaram a solicitação de prova de 2ª chamada pelo <strong>Portal do Aluno (com apresentação de justificativa legal)</strong>; e</li>
+          <li>tiveram o pedido <strong>deferido</strong> pela coordenação.</li>
         </ul>
         <p><strong>Sem a solicitação deferida, não é possível realizar a prova. Em caso de dúvidas, ou caso não receba retorno da sua solicitação, procure a coordenação do curso imediatamente. Não será possível realizar a avaliação em outra data.</strong></p>
       </div>
