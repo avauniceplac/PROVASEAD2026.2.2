@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prova de Recuperação — Disciplina Modular — UNICEPLAC</title>
+  <title>Prova Final (Recuperação) — Disciplina Modular — UNICEPLAC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,10 @@
         var raiz = document.documentElement;
         raiz.setAttribute("data-etapa", estado);
         raiz.setAttribute("data-etapas-carregado", "1");
-        /* Marca o estado de cada etapa do menu no <html>, para o CSS
-           esconder/estilizar os links ANTES da pintura (evita o flash). */
         ["regulares", "segundaChamada", "recuperacao"].forEach(function (nome) {
           var st = String((ETAPAS.estado[nome] || "ativa")).trim().toLowerCase();
           raiz.setAttribute("data-etapa-" + nome.toLowerCase(), st);
         });
-        /* Página OCULTA: manda direto para a primeira etapa disponível
-           (1ª Chamada → 2ª Chamada → Recuperação), antes de pintar a tela. */
         if (estado === "oculta") {
           var ORDEM = [["regulares","index.html"],["segundaChamada","segunda-chamada.html"],["recuperacao","provas-finais.html"]];
           for (var i = 0; i < ORDEM.length; i++) {
@@ -90,63 +86,82 @@
     <div class="section-label">Disciplina modular — 2º módulo</div>
     <h2 class="section-title">Saiba mais...</h2>
 
-    <!-- 1. O QUE É -->
+    <!-- 1. O QUE É E QUEM FAZ -->
     <div class="bloco-info">
       <div class="bloco-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       </div>
       <div class="bloco-conteudo">
-        <h3>O que é a Prova Final (recuperação)?</h3>
-        <p>A Prova Final é uma avaliação destinada aos estudantes que, após o fechamento das notas, obtiveram Nota Final inferior a 6,0.</p>
-        <p>Seu objetivo é oferecer uma oportunidade adicional para melhorar o desempenho acadêmico e alcançar a aprovação na disciplina. A prova vale <strong>10 pontos</strong> e sua nota é considerada no cálculo da média final, conforme as regras acadêmicas da instituição.</p>
+        <h3>O que é e quem deve fazer?</h3>
+        <p>A avaliação de recuperação (Prova Final) é destinada exclusivamente aos estudantes que fecharam o semestre com <strong>Nota Final entre 2,0 e 5,9 pontos</strong>.</p>
+        <p>A avaliação de recuperação (Prova Final) não substitui a média final do estudante.</strong>.</p>
+        <p>A prova abrange todo o conteúdo do 2º Módulo, terá valor de 10,0 pontos e comporá a média final da disciplina para os estudantes que ficaram de recuperação.</p>
+        <p><strong>ATENÇÃO! Estudantes que obtiveram nota final igual ou superior a 6,0 pontos estão dispensados da realização da prova final (recuperação), pois já alcançaram a pontuação necessária para aprovação na disciplina!</strong></p>
       </div>
     </div>
 
-    <!-- 2. REGRAS GERAIS -->
-    <div class="bloco-info">
+    <!-- 3. CÁLCULOS (DESTAQUE ENXUTO) -->
+    <div class="bloco-info destaque">
       <div class="bloco-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
       </div>
       <div class="bloco-conteudo">
-        <h3>Regras gerais</h3>
-        <p>A prova Final (recuperação) <strong> será </strong> presencial, realizada nos computadores dos laboratórios, em ambiente controlado e com fiscais presentes.</p>
-        <ul>
-          <li>Leve documento oficial com foto ou carteirinha do UNICEPLAC.</li>
-          <li>É necessário informar o CPF para acessar a prova.</li>
-          <li>O encerramento é pontual — chegue com antecedência.</li>
-          <li>Não é permitido o uso de aparelhos eletrônicos (como celulares, smartwatches e similares) ou materiais de consulta durante a prova.</li>
-        </ul>
-        <p>Não é necessário agendamento: basta comparecer no período, se identificar e realizar a prova. Chegue cedo para evitar filas.</p>
-      </div>
-    </div>
+        <h3>Como funciona o cálculo da nota</h3>
+        <p>O AVA soma automaticamente as atividades avaliativas do módulo. Confira sua situação na régua abaixo:</p>
 
-    <!-- 3. DATAS -->
-    <div class="bloco-info aviso">
-      <div class="bloco-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      </div>
-      <div class="bloco-conteudo">
-        <h3>Datas, locais e horários</h3>
-        <p><strong>01/12/2026 (terça-feira) e 02/12/2026 (quarta-feira)</strong>, das 08h30 às 22h00.</p>
-        <div class="locais-grid">
-          <div class="local-item">
-            <div class="local-item-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        <!-- QUADRO 1: NOTA FINAL DO MÓDULO -->
+        <div class="quadro-calculo-card">
+          <div class="quadro-calculo-header">
+            <span class="quadro-calculo-titulo">1º Passo · Nota Final do Módulo</span>
+            <span class="quadro-calculo-badge">Total: 10,0 pontos</span>
+          </div>
+          <div class="formula roxo">Nota Final do módulo = Fórum + Exercícios + Trabalho + Prova</div>
+
+          <div class="faixas-nota-grid">
+            <div class="faixa-card reprovado">
+              <div class="faixa-topo">0 a 1,9</div>
+              <div class="faixa-corpo">
+                <strong>Reprovado</strong>
+                Sem direito à Prova Final (não alcança média 6,0).
+              </div>
             </div>
-            <div>
-              <div class="local-nome">LAB 9 e 12</div>
-              <div class="local-detalhe">Bloco E/F, 4º Andar</div>
+            <div class="faixa-card prova-final">
+              <div class="faixa-topo">2,0 a 5,9</div>
+              <div class="faixa-corpo">
+                <strong>Prova Final</strong>
+                Habilitado. O não comparecimento gera reprovação.
+              </div>
+            </div>
+            <div class="faixa-card aprovado">
+              <div class="faixa-topo">6,0 a 10</div>
+              <div class="faixa-corpo">
+                <strong>Aprovado</strong>
+                Dispensado de fazer a Prova Final.
+              </div>
             </div>
           </div>
-          <div class="local-item">
-            <div class="local-item-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        </div>
+
+        <!-- QUADRO 2: SE PRECISAR DA PROVA FINAL -->
+        <div class="quadro-pf-regra">
+          <span class="quadro-calculo-titulo">2º Passo · Se você fizer a Prova Final (vale 10,0 pontos)</span>
+          <div class="formula roxo">(Nota Final do Módulo + Prova Final) ÷ 2</div>
+          <div class="pf-desfechos">
+            <div class="pf-pill aprovado">
+              <span class="dot"></span>
+              <span><strong>6,0 ou mais</strong> — Aprovado</span>
             </div>
-            <div>
-              <div class="local-nome">LAB 4 e 5</div>
-              <div class="local-detalhe">Bloco A, 1º Andar</div>
+            <div class="pf-pill reprovado">
+              <span class="dot"></span>
+              <span><strong>Abaixo de 6,0</strong> — Reprovado</span>
             </div>
           </div>
+        </div>
+
+        <div class="exemplo-calc">
+          <strong>Exemplos práticos:</strong><br>
+          • <strong>Aprovado:</strong> Nota Final do Módulo = <strong>4,0</strong>. Com <strong>8,0</strong> na Prova Final → (4,0 + 8,0) ÷ 2 = <strong>6,0 (Aprovado)</strong>.<br>
+          • <strong>Reprovado:</strong> Nota Final do Módulo = <strong>5,0</strong>. Com <strong>6,0</strong> na Prova Final → (5,0 + 6,0) ÷ 2 = <strong>5,5 (Reprovado)</strong>.
         </div>
       </div>
     </div>
@@ -157,48 +172,48 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
       </div>
       <div class="bloco-conteudo">
-        <h3>Como verificar a nota atual da disciplina EAD no AVA</h3>
-         <p>O sistema realiza automaticamente todos os cálculos das notas. Portanto, o estudante deve consultar sua situação acadêmica no campo "Nota Final"</p>
+        <h3>Como verificar sua nota no AVA</h3>
         <ul>
-          <li><strong>No computador:</strong> Acesse a disciplina, clique em "Grade de Notas" e confira a "NOTA FINAL".</li>
-          <li><strong>No smartphone:</strong> Acesse a disciplina, toque nos três pontinhos → "Grade de Notas" e confira a "NOTA FINAL".</li>
+          <li><strong>No computador:</strong> Acesse a disciplina → <em>Grade de Notas</em> → confira o campo <strong>"NOTA FINAL"</strong>.</li>
+          <li><strong>No smartphone:</strong> Acesse a disciplina → toque nos três pontinhos → <em>Grade de Notas</em> → confira <strong>"NOTA FINAL"</strong>.</li>
         </ul>
         <div class="aviso-prazo">
           <div class="aviso-prazo-icon">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <p>Os professores têm até 05/10 para lançar todas as notas — provas, fóruns, exercícios e trabalhos.</p>
+          <p>Acompanhe o calendário acadêmico para o prazo final de lançamento de todas as notas (provas, fóruns, exercícios e trabalhos).</p>
         </div>
       </div>
     </div>
 
-    <!-- 5. RESULTADO -->
-    <div class="bloco-info">
+    <!-- 5. DATAS -->
+    <div class="bloco-info aviso">
       <div class="bloco-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
       <div class="bloco-conteudo">
-        <h3>Atenção: quem não fizer é reprovado</h3>
-        <p>Estudantes com Nota Final inferior a 6,0 que <strong>não realizarem</strong> a Prova Final serão automaticamente <strong>reprovados</strong> na disciplina.</p>
-      </div>
-    </div>
-
-    <!-- 6. CÁLCULO (DESTAQUE) -->
-    <div class="bloco-info destaque">
-      <div class="bloco-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
-      </div>
-      <div class="bloco-conteudo">
-        <h3>Como é calculado o resultado após a Prova Final</h3>
-        <p>A prova vale <strong>até 10 pontos</strong>. O cálculo da nota final definitiva:</p>
-        <div class="formula roxo">Média Final = (Nota Final + Nota da Prova Final) ÷ 2</div>
-        <div class="exemplo-calc">
-          <strong>Exemplo:</strong> Nota final 4,0 e nota da Prova Final 8,0 → (4,0 + 8,0) ÷ 2 = <strong>6,0 → Aprovado</strong>.
+        <h3>Datas, locais e horários</h3>
+        <p><strong>09/12/2026</strong> (quarta-feira) e <strong>10/12/2026</strong> (quinta-feira), das 08h30 às 22h00.</p>
+        <div class="locais-grid">
+          <div class="local-item">
+            <div class="local-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="local-nome">LAB 4 e 5</div>
+              <div class="local-detalhe">Bloco A, 1º Andar</div>
+            </div>
+          </div>
+          <div class="local-item">
+            <div class="local-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="local-nome">LAB 9 e 12</div>
+              <div class="local-detalhe">Bloco E/F, 4º Andar</div>
+            </div>
+          </div>
         </div>
-        <ul>
-          <li>Média Final igual ou superior a 6,0: aprovado.</li>
-          <li>Média Final inferior a 6,0: reprovado.</li>
-        </ul>
       </div>
     </div>
 
@@ -237,7 +252,6 @@
 <script src="aviso.js"></script>
 
 <!-- ── ACESSIBILIDADE ── -->
-<!-- VLibras (tradução para Libras — ferramenta oficial do Governo Federal) -->
 <div vw class="enabled">
   <div vw-access-button class="active"></div>
   <div vw-plugin-wrapper>
@@ -248,7 +262,6 @@
 <script>
   new window.VLibras.Widget('https://vlibras.gov.br/app');
 </script>
-<!-- Widget de acessibilidade próprio (fonte, contraste, links) -->
 <script src="acessibilidade.js"></script>
 </body>
 </html>

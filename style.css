@@ -1987,3 +1987,176 @@ nav a.nav-expirada {
   .aviso-icon { width: 60px; height: 60px; }
   .aviso-titulo { font-size: 20px; }
 }
+
+
+/* ─────────────────────────────────────────────
+   QUADRO DE NOTAS E PROVA FINAL (DI ENXUTO)
+   ───────────────────────────────────────────── */
+.quadro-calculo-card {
+  background: var(--branco);
+  border: 1px solid var(--neutro-15);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--sombra-sm);
+}
+
+.quadro-calculo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.quadro-calculo-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--neutro-60);
+}
+
+.quadro-calculo-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--verde-tinta);
+  background: var(--verde-suave);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.quadro-calculo-card .formula {
+  margin: 0 0 16px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+}
+
+.faixas-nota-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.faixa-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.faixa-topo {
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  color: var(--branco);
+  letter-spacing: 0.01em;
+}
+
+.faixa-corpo {
+  padding: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.faixa-corpo strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 2px;
+}
+
+/* Vermelho: Reprovado direto */
+.faixa-card.reprovado {
+  border-color: rgba(209, 52, 56, 0.25);
+  background: #fdf2f2;
+}
+.faixa-card.reprovado .faixa-topo { background: #c53030; }
+.faixa-card.reprovado .faixa-corpo { color: #742a2a; }
+.faixa-card.reprovado .faixa-corpo strong { color: #9b2c2c; }
+
+/* Amarelo/Âmbar: Prova Final */
+.faixa-card.prova-final {
+  border-color: rgba(183, 121, 31, 0.3);
+  background: #fef9ec;
+}
+.faixa-card.prova-final .faixa-topo { background: #c58b17; }
+.faixa-card.prova-final .faixa-corpo { color: #744210; }
+.faixa-card.prova-final .faixa-corpo strong { color: #975a16; }
+
+/* Verde: Aprovado direto */
+.faixa-card.aprovado {
+  border-color: rgba(25, 135, 84, 0.25);
+  background: #effaf3;
+}
+.faixa-card.aprovado .faixa-topo { background: #1e7e4f; }
+.faixa-card.aprovado .faixa-corpo { color: #1c4532; }
+.faixa-card.aprovado .faixa-corpo strong { color: #1e7e4f; }
+
+/* Bloco compacto da regra da Prova Final */
+.quadro-pf-regra {
+  background: var(--branco);
+  border: 1px solid var(--neutro-15);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+
+.quadro-pf-regra .quadro-calculo-titulo {
+  margin-bottom: 8px;
+  display: block;
+}
+
+.quadro-pf-regra .formula {
+  margin: 0 0 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+}
+
+.pf-desfechos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pf-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pf-pill .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.pf-pill.aprovado {
+  background: #effaf3;
+  color: #1c4532;
+}
+.pf-pill.aprovado .dot { background: #1e7e4f; }
+
+.pf-pill.reprovado {
+  background: #fdf2f2;
+  color: #742a2a;
+}
+.pf-pill.reprovado .dot { background: #c53030; }
+
+@media (max-width: 720px) {
+  .faixas-nota-grid,
+  .pf-desfechos {
+    grid-template-columns: 1fr;
+  }
+}
+.alerta-label {
+    font-size: 22px;
+    font-weight: bold;
+}
