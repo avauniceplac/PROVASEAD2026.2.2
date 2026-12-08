@@ -18,7 +18,7 @@ const AVISO = {
 
   /* ===== RECUPERAÇÃO / PROVA FINAL (provas-finais.html e páginas internas) ===== */
   recuperacao: {
-    ativo:    "on",
+    ativo:    "off",
     titulo:   "Atenção",
     mensagem: "Os professores têm até o final do dia 05/12/2026 (sábado) para realizar o lançamento e o fechamento das notas no sistema!",
   },
