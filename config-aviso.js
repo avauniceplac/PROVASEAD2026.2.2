@@ -18,9 +18,9 @@ const AVISO = {
 
   /* ===== RECUPERAÇÃO / PROVA FINAL (provas-finais.html e páginas internas) ===== */
   recuperacao: {
-    ativo:    "off",
+    ativo:    "on",
     titulo:   "Atenção",
-    mensagem: "Os professores têm até o final do dia 05/12/2026 (sábado) para realizar o lançamento e o fechamento das notas no sistema!",
+    mensagem: "As notas das disciplinas EAD devem ser consultadas diretamente no AVA – Plataforma A.",
   },
 
 };
