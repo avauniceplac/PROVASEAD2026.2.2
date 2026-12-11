@@ -6,7 +6,7 @@ const ETAPAS = {
   estado: {
     regulares:      "oculta",      // Provas 2º Bim/Mód  (index.html)
     segundaChamada: "oculta",      // 2ª Chamada         (segunda-chamada.html)
-    recuperacao:    "ativa",      // Recuperação        (provas-finais.html + finais)
+    recuperacao:    "expirada",      // Recuperação        (provas-finais.html + finais)
   },
 
   /* Aparecem conforme o estado. Pode reescrever à vontade. */
